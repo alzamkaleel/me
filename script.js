@@ -1,4 +1,100 @@
 /* =====================================================
+   MOBILE MENU
+===================================================== */
+
+const menuToggle =
+    document.getElementById("menuToggle");
+
+const navLinks =
+    document.getElementById("navLinks");
+
+
+if (menuToggle && navLinks) {
+
+    menuToggle.addEventListener(
+        "click",
+        () => {
+
+            const isOpen =
+                navLinks.classList.toggle("open");
+
+            menuToggle.classList.toggle(
+                "active",
+                isOpen
+            );
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                isOpen
+            );
+
+        }
+    );
+
+
+    /* Close after selecting a page */
+
+    navLinks
+        .querySelectorAll("a")
+        .forEach(
+            (link) => {
+
+                link.addEventListener(
+                    "click",
+                    () => {
+
+                        navLinks.classList.remove(
+                            "open"
+                        );
+
+                        menuToggle.classList.remove(
+                            "active"
+                        );
+
+                        menuToggle.setAttribute(
+                            "aria-expanded",
+                            "false"
+                        );
+
+                    }
+                );
+
+            }
+        );
+
+
+    /* Close when clicking outside */
+
+    document.addEventListener(
+        "click",
+        (event) => {
+
+            if (
+                !event.target.closest(".navbar")
+            ) {
+
+                navLinks.classList.remove(
+                    "open"
+                );
+
+                menuToggle.classList.remove(
+                    "active"
+                );
+
+                menuToggle.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+            }
+
+        }
+    );
+
+}
+
+
+/* =====================================================
    RC CAR VIDEO
 ===================================================== */
 
@@ -103,6 +199,7 @@ if (video && videoOverlay) {
         );
 
     }
+
 }
 
 
@@ -116,7 +213,7 @@ const sections =
     );
 
 
-const navLinks =
+const navItems =
     document.querySelectorAll(
         ".nav-links a"
     );
@@ -133,7 +230,7 @@ const navObserver =
                         entry.isIntersecting
                     ) {
 
-                        navLinks.forEach(
+                        navItems.forEach(
                             (link) => {
 
                                 link.classList.remove(
